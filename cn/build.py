@@ -45,7 +45,10 @@ def convert(html):
     html = html.replace("'Noto Sans SC', sans-serif", cjk + ", sans-serif")
     html = html.replace("'Archivo', sans-serif", "'Archivo', 'Helvetica Neue', Arial, sans-serif")
     html = html.replace("'Archivo',sans-serif", "'Archivo','Helvetica Neue',Arial,sans-serif")
-    # 다른 언어 버튼 → hanmiro.kr (상대 주소 먼저 처리)
+    # hanmiro.cn 은 중국어만: 언어 버튼과 다른 언어 hreflang 제거 (2026-12-16 결정)
+    html = re.sub(r'<div class="lang"[^>]*>.*?</div>', '<div style="margin-left: auto"></div>', html, flags=re.S)
+    html = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*', '', html)
+    # (아래는 혹시 남은 다른 언어 링크용) 다른 언어 → hanmiro.kr
     html = re.sub(r'href="/(en|ja)/([^"]*)"', lambda m: 'href="%s/%s/%s"' % (KR, m.group(1), m.group(2)), html)
     html = re.sub(r'href="/"(\s+style="text-decoration: none; padding: 6px 10px)', r'href="%s/"\1' % KR, html)
     # 중국어 페이지 내부 링크 /zh/... → /...
