@@ -80,9 +80,6 @@ def main():
             d = os.path.join(OUT, a)
             os.makedirs(os.path.dirname(d), exist_ok=True)
             shutil.copy2(s, d)
-            # webp 를 쓰는 곳의 jpg 대체본도 함께
-            if s.endswith('.webp') and os.path.isfile(s[:-5] + '.jpg'):
-                shutil.copy2(s[:-5] + '.jpg', d[:-5] + '.jpg')
     fd = os.path.join(OUT, 'assets', 'fonts')
     os.makedirs(fd, exist_ok=True)
     for f in os.listdir(os.path.join(ROOT, 'cn', 'fonts')):
