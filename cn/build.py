@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'dist-cn')
 CN = 'https://hanmiro.cn'
 KR = 'https://hanmiro.kr'
-ICP = '鲁ICP备2026070474号'
+ICP = '鲁ICP备2026070474号-1'
 PAGES = ['index', 'about', 'products', 'oem', 'cases', 'contact']
 
 FONT_CSS = '<style>' + ''.join(
