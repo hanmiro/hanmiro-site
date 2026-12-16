@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""hanmiro.cn 빌드 — zh/ 페이지를 중국 본토 서버용 정적 사이트로 변환.
+
+사용: python3 cn/build.py   →  dist-cn/ 폴더와 dist-cn.tar.gz 생성
+
+변환 내용
+- zh/*.html 을 사이트 루트로 (/zh/about → /about)
+- 중국에서 막히는 Google Fonts·Google 태그 제거, Archivo 글꼴은 자체 호스팅,
+  중국어 글꼴은 기기 기본 글꼴(PingFang SC / Microsoft YaHei)
+- KO·EN·日本語 버튼은 hanmiro.kr 로 연결
+- canonical·og 주소를 hanmiro.cn 으로
+- 하단에 ICP 备案 번호(工信部 링크) 표시
+- 페이지에서 쓰는 이미지만 복사
+"""
+import os, re, shutil, tarfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'dist-cn')
+CN = 'https://hanmiro.cn'
+KR = 'https://hanmiro.kr'
+ICP = '鲁ICP备2026070474号'
+PAGES = ['index', 'about', 'products', 'oem', 'cases', 'contact']
+
+FONT_CSS = '<style>' + ''.join(
+    "@font-face{font-family:'Archivo';font-style:normal;font-weight:%d;font-display:swap;"
+    "src:url(/assets/fonts/archivo-latin-%d-normal.woff2) format('woff2')}" % (w, w)
+    for w in (500, 600, 700, 800)) + '</style>'
+
+ICP_HTML = ('<div style="width:100%;text-align:center;font-size:12px;padding-top:8px">'
+            '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" '
+            'style="color:var(--mute);text-decoration:none">' + ICP + '</a></div>')
+
+
+def convert(html):
+    # Google 태그(gtag) 제거
+    html = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\s*', '', html)
+    html = re.sub(r'<script>window\.dataLayer=.*?</script>\s*', '', html, flags=re.S)
+    # Google Fonts 제거 → 자체 글꼴
+    html = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">'
+                  r'<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\s*', '', html)
+    html = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com/[^"]*">', FONT_CSS, html)
+    # 중국어 글꼴: 기기 기본 글꼴 우선
+    cjk = "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC'"
+    html = html.replace("'Noto Sans SC', 'IBM Plex Sans KR', system-ui, sans-serif", cjk + ", system-ui, sans-serif")
+    html = html.replace("'Noto Sans SC', sans-serif", cjk + ", sans-serif")
+    html = html.replace("'Archivo', sans-serif", "'Archivo', 'Helvetica Neue', Arial, sans-serif")
+    html = html.replace("'Archivo',sans-serif", "'Archivo','Helvetica Neue',Arial,sans-serif")
+    # 다른 언어 버튼 → hanmiro.kr (상대 주소 먼저 처리)
+    html = re.sub(r'href="/(en|ja)/([^"]*)"', lambda m: 'href="%s/%s/%s"' % (KR, m.group(1), m.group(2)), html)
+    html = re.sub(r'href="/"(\s+style="text-decoration: none; padding: 6px 10px)', r'href="%s/"\1' % KR, html)
+    # 중국어 페이지 내부 링크 /zh/... → /...
+    html = re.sub(r'(href|src)="/zh/', r'\1="/', html)
+    html = re.sub(r'href="/zh"', 'href="/"', html)
+    # canonical·hreflang·og
+    html = html.replace('"https://hanmiro.kr/zh/', '"%s/' % CN)
+    html = html.replace('content="https://hanmiro.kr/assets/', 'content="%s/assets/' % CN)
+    # ICP 备案 표시 (footer 끝)
+    html = re.sub(r'(\s*</div>\s*</footer>)', lambda m: ICP_HTML + m.group(1), html)
+    return html
+
+
+def main():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    used = set(['assets/hm.js', 'assets/favicon.png', 'assets/apple-touch-icon.png'])
+    for p in PAGES:
+        src = open(os.path.join(ROOT, 'zh', p + '.html'), encoding='utf-8').read()
+        out = convert(src)
+        for a in re.findall(r'/(assets/[^"\'?)\s]+)', out):
+            used.add(a)
+        open(os.path.join(OUT, p + '.html'), 'w', encoding='utf-8').write(out)
+    # 404
+    open(os.path.join(OUT, '404.html'), 'w', encoding='utf-8').write(
+        '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/">'
+        '<title>韩味乐</title><a href="/">返回首页</a>')
+    for a in sorted(used):
+        s = os.path.join(ROOT, a)
+        if os.path.isfile(s):
+            d = os.path.join(OUT, a)
+            os.makedirs(os.path.dirname(d), exist_ok=True)
+            shutil.copy2(s, d)
+            # webp 를 쓰는 곳의 jpg 대체본도 함께
+            if s.endswith('.webp') and os.path.isfile(s[:-5] + '.jpg'):
+                shutil.copy2(s[:-5] + '.jpg', d[:-5] + '.jpg')
+    fd = os.path.join(OUT, 'assets', 'fonts')
+    os.makedirs(fd, exist_ok=True)
+    for f in os.listdir(os.path.join(ROOT, 'cn', 'fonts')):
+        shutil.copy2(os.path.join(ROOT, 'cn', 'fonts', f), fd)
+    open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % CN)
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        ''.join('  <url><loc>%s/%s</loc></url>\n' % (CN, '' if p == 'index' else p) for p in PAGES) + '</urlset>\n')
+    tgz = os.path.join(ROOT, 'dist-cn.tar.gz')
+    with tarfile.open(tgz, 'w:gz') as t:
+        t.add(OUT, arcname='hanmiro.cn')
+    print('pages', len(PAGES), 'assets', len(used), '→', tgz, os.path.getsize(tgz) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()
