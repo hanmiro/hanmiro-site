@@ -26,6 +26,26 @@ FONT_CSS = '<style>' + ''.join(
     "src:url(/assets/fonts/archivo-latin-%d-normal.woff2) format('woff2')}" % (w, w)
     for w in (500, 600, 700, 800)) + '</style>'
 
+CONTACT_CARD = (
+    '<div data-reveal="" class="card" style="padding: 44px; display: flex; flex-direction: column; gap: 26px">'
+    '<h2 style="margin: 0; font-size: 28px; font-weight: 700">合作流程</h2>'
+    '<p style="margin: 0; color: var(--sub); line-height: 1.8">请通过微信或电话联系我们。'
+    '告诉我们菜品、目标口味、门店数量或预计用量，我们会尽快回复并安排样品。</p>'
+    '<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px">'
+    + ''.join(
+        '<li style="display: flex; gap: 16px; align-items: flex-start">'
+        '<span style="flex: none; width: 32px; height: 32px; border-radius: 999px; background: var(--surface); '
+        'display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--red, #c8102e)">%d</span>'
+        '<div><div style="font-weight: 700; font-size: 17px">%s</div>'
+        '<div style="color: var(--sub); font-size: 14px; margin-top: 4px; line-height: 1.7">%s</div></div></li>' % (i + 1, h, d)
+        for i, (h, d) in enumerate([
+            ('联系咨询', '微信扫码或电话联系，说明菜品与需求'),
+            ('需求确认', '确认口味方向、规格包装与预计用量'),
+            ('样品试用', '根据需求寄送样品，门店试做反馈'),
+            ('报价下单', '确认配方与价格后签约，稳定供货'),
+        ]))
+    + '</ol></div>')
+
 GA = '鲁公网安备37108202000775号'
 GA_CODE = '37108202000775'
 # 公安备案 아이콘(/assets/img/beian.png)은 zip에 넣지 않고 서버에서 따로 받아 둠 (宝塔 远程下载)
@@ -52,6 +72,11 @@ def convert(html):
     html = html.replace("'Noto Sans SC', sans-serif", cjk + ", sans-serif")
     html = html.replace("'Archivo', sans-serif", "'Archivo', 'Helvetica Neue', Arial, sans-serif")
     html = html.replace("'Archivo',sans-serif", "'Archivo','Helvetica Neue',Arial,sans-serif")
+    # 문의 양식 제거 (2026-12-17 결정): 해외 서비스(formsubmit)로 개인정보가 나가지 않게 위챗·전화·메일 안내로 바꿈
+    html = re.sub(r'<div data-reveal(?:="")? class="card" style="padding: 44px; display: flex; flex-direction: column; gap: 22px">\s*'
+                  r'<h2[^>]*>在线留言</h2>.*?(?=\s*<div id="channels")', CONTACT_CARD, html, flags=re.S)
+    html = html.replace('欢迎留言或微信咨询', '欢迎微信或电话咨询')
+    html = html.replace('<a href="#form">在线留言</a>', '<a href="#form">合作流程</a>')
     # hanmiro.cn 은 중국어만: 언어 버튼과 다른 언어 hreflang 제거 (2026-12-16 결정)
     html = re.sub(r'<div class="lang"[^>]*>.*?</div>', '<div style="margin-left: auto"></div>', html, flags=re.S)
     html = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\s*', '', html)
