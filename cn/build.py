@@ -26,9 +26,16 @@ FONT_CSS = '<style>' + ''.join(
     "src:url(/assets/fonts/archivo-latin-%d-normal.woff2) format('woff2')}" % (w, w)
     for w in (500, 600, 700, 800)) + '</style>'
 
-ICP_HTML = ('<div style="width:100%;text-align:center;font-size:12px;padding-top:8px">'
-            '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" '
-            'style="color:var(--mute);text-decoration:none">' + ICP + '</a></div>')
+GA = '鲁公网安备37108202000775号'
+GA_CODE = '37108202000775'
+# 公安备案 아이콘(/assets/img/beian.png)은 zip에 넣지 않고 서버에서 따로 받아 둠 (宝塔 远程下载)
+_A = 'style="color:var(--mute);text-decoration:none"'
+ICP_HTML = ('<div style="width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;'
+            'gap:4px 16px;font-size:12px;padding-top:8px">'
+            '<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" ' + _A + '>' + ICP + '</a>'
+            '<a href="https://beian.mps.gov.cn/#/query/webSearch?code=' + GA_CODE + '" target="_blank" rel="noreferrer" '
+            'style="color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:4px">'
+            '<img src="/assets/img/beian.png" alt="" width="14" height="15" style="display:block">' + GA + '</a></div>')
 
 
 def convert(html):
