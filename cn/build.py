@@ -59,6 +59,9 @@ ICP_HTML = ('<div style="width:100%;display:flex;flex-wrap:wrap;justify-content:
 
 
 def convert(html):
+    # hanmiro.cn: no FDA card (overseas-only info); keep 5 certs in one row
+    html = re.sub(r'\s*<div class="card" data-fda=""[^>]*>.*?FDA Registered Facility</div>.*?</div></div>', '', html, flags=re.S)
+    html = html.replace('<div class="g3">\n          <a href="/assets/img/e06b9c088349.webp"', '<div class="g5">\n          <a href="/assets/img/e06b9c088349.webp"')
     # Google 태그(gtag) 제거
     html = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\s*', '', html)
     html = re.sub(r'<script>window\.dataLayer=.*?</script>\s*', '', html, flags=re.S)
