@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""hanmiro.cn 빌드 — zh/ 페이지를 중국 본토 서버용 정적 사이트로 변환.
+"""hanmiro.cn 빌드 — cn/src/ 간체 페이지(hanmiro.kr/zh/ 번체와 별개)를 중국 본토 서버용 정적 사이트로 변환.
 
 사용: python3 cn/build.py   →  dist-cn/ 폴더와 dist-cn.tar.gz 생성
 
 변환 내용
-- zh/*.html 을 사이트 루트로 (/zh/about → /about)
+- cn/src/*.html 을 사이트 루트로 (/zh/about → /about)
 - 중국에서 막히는 Google Fonts·Google 태그 제거, Archivo 글꼴은 자체 호스팅,
   중국어 글꼴은 기기 기본 글꼴(PingFang SC / Microsoft YaHei)
 - KO·EN·日本語 버튼은 hanmiro.kr 로 연결
@@ -100,7 +100,7 @@ def main():
     os.makedirs(OUT)
     used = set(['assets/hm.js', 'assets/favicon.png', 'assets/apple-touch-icon.png'])
     for p in PAGES:
-        src = open(os.path.join(ROOT, 'zh', p + '.html'), encoding='utf-8').read()
+        src = open(os.path.join(ROOT, 'cn', 'src', p + '.html'), encoding='utf-8').read()
         out = convert(src)
         for a in re.findall(r'/(assets/[^"\'?)\s]+)', out):
             used.add(a)
