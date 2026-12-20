@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta name="color-scheme" content="light">
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (Google Ads AW-18505185169) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18505185169"></script>
@@ -485,9 +485,9 @@ header img[src*="35dc11ca0209"]{height:38px !important}
           
             <button type="button" class="tab" style="">Korean</button>
           
-            <button type="button" class="tab" style="">Chinese</button>
-          
             <button type="button" class="tab" style="">Western</button>
+          
+            <button type="button" class="tab" style="">Chinese</button>
           
             <button type="button" class="tab" style="">Japanese</button>
           
@@ -1142,7 +1142,7 @@ class Component extends DCLogic {
       tabStyle: i === this.state.menu ? 'background:#F4F1EC;color:#141414;border-color:#F4F1EC' : 'color:#F4F1EC;border-color:#3A3936'
     }));
     const cats = [
-      { id: 'all', ko: 'All' }, { id: 'ko', ko: 'Korean' }, { id: 'cn', ko: 'Chinese' }, { id: 'we', ko: 'Western' }, { id: 'jp', ko: 'Japanese' }
+      { id: 'all', ko: 'All' }, { id: 'ko', ko: 'Korean' }, { id: 'we', ko: 'Western' }, { id: 'cn', ko: 'Chinese' }, { id: 'jp', ko: 'Japanese' }
     ];
     const filters = cats.map((c) => Object.assign({}, c, {
       pick: () => this.setState({ cat: c.id }),
