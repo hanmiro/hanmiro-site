@@ -125,6 +125,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
       <a href="/" aria-label="한미로 홈" style="display: flex; align-items: center; flex: none"><img decoding="async" src="/assets/img/35dc11ca0209.webp" alt="한미로 로고" style="height: 40px; width: auto"></a>
       <nav class="nav-links" aria-label="주 메뉴" style="display: flex; gap: 26px; font-size: 15px; font-weight: 600; flex: 1">
         <div class="dd"><a href="/">홈</a></div>
+        <div class="dd"><a href="/chicken">치킨소스</a></div>
         <div class="dd"><a href="/about">회사소개<span class="caret">▾</span></a>
           <div class="dd-menu"><a href="/about#business">사업영역</a><a href="/about#safety">식품안전시스템</a></div></div>
         <div class="dd"><a href="/products">제품안내<span class="caret">▾</span></a>
@@ -162,7 +163,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
         <h2 style="margin: 0; font-size: 28px; font-weight: 700">문의하기</h2>
         <div class="field"><label>문의 유형</label>
           <div style="display: flex; flex-wrap: wrap; gap: 8px">
-            <button type="button" class="chip on">제품 선택</button><button type="button" class="chip">맞춤 소스 개발</button><button type="button" class="chip">OEM 제조</button><button type="button" class="chip">샘플 요청</button><button type="button" class="chip">기타</button>
+            <button type="button" class="chip on">치킨소스</button><button type="button" class="chip">제품 선택</button><button type="button" class="chip">맞춤 소스 개발</button><button type="button" class="chip">OEM 제조</button><button type="button" class="chip">샘플 요청</button><button type="button" class="chip">기타</button>
           </div>
         </div>
         <div class="form2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
@@ -277,6 +278,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
       <a href="/" aria-label="한미로 홈" style="display: flex; align-items: center; flex: none"><img decoding="async" src="/assets/img/35dc11ca0209.webp" alt="한미로 로고" style="height: 40px; width: auto"></a>
       <nav class="nav-links" aria-label="주 메뉴" style="display: flex; gap: 26px; font-size: 15px; font-weight: 600; flex: 1">
         <div class="dd"><a href="/">홈</a></div>
+        <div class="dd"><a href="/chicken">치킨소스</a></div>
         <div class="dd"><a href="/about">회사소개<span class="caret">▾</span></a>
           <div class="dd-menu"><a href="/about#business">사업영역</a><a href="/about#safety">식품안전시스템</a></div></div>
         <div class="dd"><a href="/products">제품안내<span class="caret">▾</span></a>
@@ -298,6 +300,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
     <sc-if value="{{navOpen}}" hint-placeholder-val="{{ false }}">
       <div class="mnav"><div class="wrap" style="padding-top: 6px; padding-bottom: 16px">
         <a href="/" onClick="{{closeNav}}">홈</a>
+        <a href="/chicken" onClick="{{closeNav}}">치킨소스</a>
         <a href="/about" onClick="{{closeNav}}">회사소개</a>
         <div class="sub"><a href="/about#business" onClick="{{closeNav}}">사업영역</a><a href="/about#safety" onClick="{{closeNav}}">식품안전시스템</a></div>
         <a href="/products" onClick="{{closeNav}}">제품안내</a>
@@ -417,7 +420,7 @@ class Component extends DCLogic {
     this.state = { nav: false, kind: 0 };
   }
   renderVals() {
-    const kindsRaw = ['제품 선택', '맞춤 소스 개발', 'OEM 제조', '샘플 요청', '기타'];
+    const kindsRaw = ['치킨소스', '제품 선택', '맞춤 소스 개발', 'OEM 제조', '샘플 요청', '기타'];
     const V = {
       kinds: kindsRaw.map((t, i) => ({ t: t, cls: i === this.state.kind ? 'chip on' : 'chip', pick: () => this.setState({ kind: i }) })),
       channels: [
