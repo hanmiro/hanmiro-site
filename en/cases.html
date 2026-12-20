@@ -221,8 +221,8 @@ header img[src*="35dc11ca0209"]{height:38px !important}
           <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Honey Mustard Chicken</span><span style="font-size: 13px; color: #FF8A9A">Honey Mustard Sauce</span></figcaption>
         </figure>
         <figure class="cs-g" data-reveal="" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10)">
-          <img src="/assets/img/ccea79e2d731.webp" alt="Seasoned Chicken" loading="lazy">
-          <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Seasoned Chicken</span><span style="font-size: 13px; color: #FF8A9A">Seasoning</span></figcaption>
+          <img src="/assets/img/ccea79e2d731.webp" alt="Powder-seasoned Chicken" loading="lazy">
+          <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Powder-seasoned Chicken</span><span style="font-size: 13px; color: #FF8A9A">Seasoning</span></figcaption>
         </figure>
         <figure class="cs-g" data-reveal="" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10)">
           <img src="/assets/img/1a8c47aacf0a.webp" alt="Burger" loading="lazy">
@@ -494,8 +494,8 @@ header img[src*="35dc11ca0209"]{height:38px !important}
           <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Honey Mustard Chicken</span><span style="font-size: 13px; color: #FF8A9A">Honey Mustard Sauce</span></figcaption>
         </figure>
         <figure class="cs-g" data-reveal style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10)">
-          <img src="/assets/img/ccea79e2d731.webp" alt="Seasoned Chicken" loading="lazy">
-          <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Seasoned Chicken</span><span style="font-size: 13px; color: #FF8A9A">Seasoning</span></figcaption>
+          <img src="/assets/img/ccea79e2d731.webp" alt="Powder-seasoned Chicken" loading="lazy">
+          <figcaption style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 700">Powder-seasoned Chicken</span><span style="font-size: 13px; color: #FF8A9A">Seasoning</span></figcaption>
         </figure>
         <figure class="cs-g" data-reveal style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10)">
           <img src="/assets/img/1a8c47aacf0a.webp" alt="Burger" loading="lazy">
@@ -678,7 +678,7 @@ class Component extends DCLogic {
     const V = {
       rnd: [
         { n: '01', t: 'OEM product recipe R&D' }, { n: '02', t: 'Ingredient R&D for existing recipes' },
-        { n: '03', t: 'Benchmark product R&D' }, { n: '04', t: 'Recipe upgrades by brand and item' }, { n: '05', t: 'Claim analysis & fixes' }
+        { n: '03', t: 'R&D on reference-flavor products' }, { n: '04', t: 'Recipe upgrades by brand and item' }, { n: '05', t: 'Claim analysis & fixes' }
       ],
       steps: [
         { n: '01', tag: 'Working terms', t: 'Agreement', d: 'Before the contract, we sign an agreement that sets the project scope and working terms.' },
@@ -689,10 +689,10 @@ class Component extends DCLogic {
         { n: '06', tag: 'Delivery', t: 'Production & delivery', d: 'We produce, inspect and deliver according to the contract.' }
       ],
       terms: [
-        { en: 'MOQ', t: 'MOQ', v: 'By consultation' },
-        { en: 'LEAD TIME', t: 'Lead time', v: 'By consultation' },
-        { en: 'PACKAGING', t: 'Packaging', v: 'e.g. 1 kg pouch, 10 kg pail or your own packaging' },
-        { en: 'SAMPLE', t: 'Samples', v: 'By consultation' }
+        { en: 'MOQ', t: 'Minimum order', v: 'Quoted per project' },
+        { en: 'LEAD TIME', t: 'Lead time', v: 'Quoted per project' },
+        { en: 'PACKAGING', t: 'Packaging', v: 'e.g. 1 kg pouch, 10 kg pail or custom packaging' },
+        { en: 'SAMPLE', t: 'Samples', v: 'Quoted per project' }
       ]
     };
     return Object.assign({

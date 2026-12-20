@@ -165,7 +165,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
     <div class="wrap two" style="display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center">
       <div data-reveal="" style="display: flex; flex-direction: column; gap: 20px">
         <div class="eyebrow">R&amp;D · Product development</div>
-        <h2 class="h2">Beyond the recipe,<br>we study why it<br>will sell.</h2>
+        <h2 class="h2">Beyond the recipe,<br>we design with<br>the market in mind.</h2>
         <p class="lead" style="font-size: 17px">Taste, aroma, color, thickness, texture and ease of use. We analyze market trends and consumer needs to find the right balance for each product.</p>
         <ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column">
           
@@ -181,7 +181,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
           
             <li style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line)">
               <span style="font-family: 'Archivo', sans-serif; font-size: 13px; font-weight: 800; color: var(--accent)">03</span>
-              <span style="font-size: 18px; font-weight: 700">Benchmark product R&amp;D</span>
+              <span style="font-size: 18px; font-weight: 700">R&amp;D on reference-flavor products</span>
             </li>
           
             <li style="display: flex; gap: 18px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line)">
@@ -285,26 +285,26 @@ header img[src*="35dc11ca0209"]{height:38px !important}
         
           <div class="card" data-reveal="" style="padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 170px">
             <div style="font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--mute)">MOQ</div>
-            <div style="font-size: 18px; font-weight: 700">MOQ</div>
-            <div style="font-size: 15px; color: var(--sub)">By consultation</div>
+            <div style="font-size: 18px; font-weight: 700">Minimum order</div>
+            <div style="font-size: 15px; color: var(--sub)">Quoted per project</div>
           </div>
         
           <div class="card" data-reveal="" style="padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 170px">
             <div style="font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--mute)">LEAD TIME</div>
             <div style="font-size: 18px; font-weight: 700">Lead time</div>
-            <div style="font-size: 15px; color: var(--sub)">By consultation</div>
+            <div style="font-size: 15px; color: var(--sub)">Quoted per project</div>
           </div>
         
           <div class="card" data-reveal="" style="padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 170px">
             <div style="font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--mute)">PACKAGING</div>
             <div style="font-size: 18px; font-weight: 700">Packaging</div>
-            <div style="font-size: 15px; color: var(--sub)">e.g. 1 kg pouch, 10 kg pail or your own packaging</div>
+            <div style="font-size: 15px; color: var(--sub)">e.g. 1 kg pouch, 10 kg pail or custom packaging</div>
           </div>
         
           <div class="card" data-reveal="" style="padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 170px">
             <div style="font-family: 'Archivo', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--mute)">SAMPLE</div>
             <div style="font-size: 18px; font-weight: 700">Samples</div>
-            <div style="font-size: 15px; color: var(--sub)">By consultation</div>
+            <div style="font-size: 15px; color: var(--sub)">Quoted per project</div>
           </div>
         
       </div>
@@ -402,7 +402,7 @@ header img[src*="35dc11ca0209"]{height:38px !important}
     <div class="wrap two" style="display: grid; grid-template-columns: 6fr 6fr; gap: 64px; align-items: center">
       <div data-reveal style="display: flex; flex-direction: column; gap: 20px">
         <div class="eyebrow">R&amp;D · Product development</div>
-        <h2 class="h2">Beyond the recipe,<br>we study why it<br>will sell.</h2>
+        <h2 class="h2">Beyond the recipe,<br>we design with<br>the market in mind.</h2>
         <p class="lead" style="font-size: 17px">Taste, aroma, color, thickness, texture and ease of use. We analyze market trends and consumer needs to find the right balance for each product.</p>
         <ol style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column">
           <sc-for list="{{rnd}}" as="r" hint-placeholder-count="5">
@@ -499,7 +499,7 @@ class Component extends DCLogic {
     const V = {
       rnd: [
         { n: '01', t: 'OEM product recipe R&D' }, { n: '02', t: 'Ingredient R&D for existing recipes' },
-        { n: '03', t: 'Benchmark product R&D' }, { n: '04', t: 'Recipe upgrades by brand and item' }, { n: '05', t: 'Claim analysis & fixes' }
+        { n: '03', t: 'R&D on reference-flavor products' }, { n: '04', t: 'Recipe upgrades by brand and item' }, { n: '05', t: 'Claim analysis & fixes' }
       ],
       steps: [
         { n: '01', tag: 'Working terms', t: 'Agreement', d: 'Before the contract, we sign an agreement that sets the project scope and working terms.' },
@@ -510,10 +510,10 @@ class Component extends DCLogic {
         { n: '06', tag: 'Delivery', t: 'Production & delivery', d: 'We produce, inspect and deliver according to the contract.' }
       ],
       terms: [
-        { en: 'MOQ', t: 'MOQ', v: 'By consultation' },
-        { en: 'LEAD TIME', t: 'Lead time', v: 'By consultation' },
-        { en: 'PACKAGING', t: 'Packaging', v: 'e.g. 1 kg pouch, 10 kg pail or your own packaging' },
-        { en: 'SAMPLE', t: 'Samples', v: 'By consultation' }
+        { en: 'MOQ', t: 'Minimum order', v: 'Quoted per project' },
+        { en: 'LEAD TIME', t: 'Lead time', v: 'Quoted per project' },
+        { en: 'PACKAGING', t: 'Packaging', v: 'e.g. 1 kg pouch, 10 kg pail or custom packaging' },
+        { en: 'SAMPLE', t: 'Samples', v: 'Quoted per project' }
       ]
     };
     return Object.assign({
