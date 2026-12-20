@@ -19,7 +19,7 @@ OUT = os.path.join(ROOT, 'dist-cn')
 CN = 'https://hanmiro.cn'
 KR = 'https://hanmiro.kr'
 ICP = '鲁ICP备2026070474号-1'
-PAGES = ['index', 'about', 'products', 'oem', 'cases', 'contact']
+PAGES = ['index', 'about', 'chicken', 'products', 'oem', 'cases', 'contact']
 
 FONT_CSS = '<style>' + ''.join(
     "@font-face{font-family:'Archivo';font-style:normal;font-weight:%d;font-display:swap;"
