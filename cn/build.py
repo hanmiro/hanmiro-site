@@ -49,6 +49,7 @@ CONTACT_CARD = (
 GA = '鲁公网安备37108202000775号'
 GA_CODE = '37108202000775'
 # 公安备案 아이콘(/assets/img/beian.png)은 zip에 넣지 않고 서버에서 따로 받아 둠 (宝塔 远程下载)
+# ⚠ 배포 때 서버의 assets 폴더를 통째로 지우지 말 것 — beian.png가 함께 지워짐 (2026-12-21 한 번 발생, 백업에서 복구)
 _A = 'style="color:var(--mute);text-decoration:none"'
 ICP_HTML = ('<div style="width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;'
             'gap:4px 16px;font-size:12px;padding-top:8px">'
