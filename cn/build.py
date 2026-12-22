@@ -59,6 +59,36 @@ ICP_HTML = ('<div style="width:100%;display:flex;flex-wrap:wrap;justify-content:
             '<img src="/assets/img/beian.png" alt="" width="14" height="15" style="display:block">' + GA + '</a></div>')
 
 
+# 원어민 현지화 점검(2026-12-22) 반영: 간체(cn)·번체(zh) 문구 교정
+CN_FIX = [
+    ('请留下配方或期望的口味方向、预估数量与交货时程，产品开发负责人将与您联系。',
+     '请通过微信或电话告诉我们配方或期望的口味方向、预估数量与交货时间，产品开发负责人将与您联系。'),
+    ('索采样品', '索取样品'),
+    ('雪花奶酪', '雪花切达芝士'),
+    ('在线咨询', '立即咨询'),
+    ('交货时程', '交货时间'),
+    ('主要生产品项', '主要产品'),
+    ('依品牌・品项升级配方', '按品牌与品类升级配方'),
+    ('条件依品项与数量而异', '条件视品类与数量而定'),
+    ('完整品项', '完整产品'),
+    ('依项目另议', '按项目协商'),
+    ('例）', '如：'),
+    ('目前供应中的代表产品', '目前供应中的主打产品'),
+    ('代表炸鸡酱', '招牌炸鸡酱'),
+    ('我们以样品为您呈现。', '我们将为您提供样品与方案。'),
+    ('炸鸡菜单食谱', '炸鸡应用食谱'),
+    ('韩餐酱系列', '韩式酱料系列'),
+    ('・', '·'),
+]
+ZH_FIX = [
+    ('例）', '例：'),
+    ('代表炸雞醬', '招牌炸雞醬'),
+    ('我們以樣品為您呈現。', '我們將為您提供樣品與方案。'),
+    ('炸雞菜單食譜', '炸雞應用食譜'),
+    ('・', '·'),
+]
+
+
 def convert(html):
     # Google 태그(gtag) 제거
     html = re.sub(r'<script async src="https://www\.googletagmanager\.com/[^"]*"></script>\s*', '', html)
@@ -92,6 +122,9 @@ def convert(html):
     html = html.replace('content="https://hanmiro.kr/assets/', 'content="%s/assets/' % CN)
     # ICP 备案 표시 (footer 끝)
     html = re.sub(r'(\s*</div>\s*</footer>)', lambda m: ICP_HTML + m.group(1), html)
+    # 원어민 현지화 점검 반영 (2026-12-22)
+    for a, b in CN_FIX:
+        html = html.replace(a, b)
     return html
 
 
